@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Incidencias</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>Gestor de Incidencias de Soporte Informático</h1>
+    <nav>
+      <a href="index.html" class="activo">Incidencias</a>
+      <a href="usuarios.html">Usuarios</a>
+      <a href="equipos.html">Equipos</a>
+      <a href="tecnicos.html">Técnicos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="herramientas">
+      <label>Filtrar por estado
+        <select id="filtro-estado">
+          <option value="">Todos</option>
+          <option value="Abierta">Abierta</option>
+          <option value="En proceso">En proceso</option>
+          <option value="Cerrada">Cerrada</option>
+        </select>
+      </label>
+      <button id="btn-nueva" class="primario">+ Nueva incidencia</button>
+    </section>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Reportada</th>
+            <th>Usuario</th>
+            <th>Equipo</th>
+            <th>Técnico</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-cuerpo"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <dialog id="dialogo">
+    <form id="formulario">
+      <h2 id="titulo-dialogo"></h2>
+
+      <div id="campos-crear" class="campos">
+        <label>Descripción
+          <textarea name="descripcion" rows="3"></textarea>
+        </label>
+        <label>Prioridad
+          <select name="prioridadCrear">
+            <option value="Baja">Baja</option>
+            <option value="Media" selected>Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+        </label>
+        <label>Usuario que reporta
+          <select name="usuarioId" id="sel-usuario"></select>
+        </label>
+        <label>Equipo afectado
+          <select name="equipoId" id="sel-equipo"></select>
+        </label>
+      </div>
+
+      <div id="campos-editar" class="campos" hidden>
+        <p id="texto-descripcion" class="solo-lectura"></p>
+        <label>Prioridad
+          <select name="prioridadEditar">
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+        </label>
+        <label>Estado
+          <select name="estado">
+            <option value="Abierta">Abierta</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Cerrada">Cerrada</option>
+          </select>
+        </label>
+        <label>Técnico asignado
+          <select name="tecnicoId" id="sel-tecnico"></select>
+        </label>
+        <label>Solución
+          <textarea name="solucion" rows="3"></textarea>
+        </label>
+      </div>
+
+      <div class="botones">
+        <button type="button" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts"></div>
+
+  <script type="module" src="js/incidencias.js"></script>
+</body>
+</html>
